@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>AuditReady — RADV exposure</title><style>
+:root{--ink:#1a202c;--sub:#5a6472;--line:#e2e8f0;--brand:#7c3aed;--brand-lt:#f1eafd;
+--ok:#1a7f37;--ok-bg:#e8f5ec;--err:#b42318;--err-bg:#fdecea;--chip:#eef2f7}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;color:var(--ink);background:#f5f7fa;
+padding:28px;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto}
+header h1{font-size:24px;color:var(--brand)}
+header .tag{color:var(--sub);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.big{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;
+box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.big h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.big .num{font-size:34px;font-weight:800;margin-top:6px}
+.big.bad .num{color:var(--err)}
+.big.good .num{color:var(--ok)}
+.big .sub2{font-size:12.5px;color:var(--sub);margin-top:4px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid #eef1f5}
+th{color:var(--sub);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+td:first-child,th:first-child{text-align:left}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;
+background:#102a43;color:#fff;text-transform:uppercase;letter-spacing:.04em}
+footer{color:var(--sub);font-size:12px;margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+</style></head><body><div class="wrap">
+<header><h1>AuditReady</h1><span class="tag">RADV exposure simulator · synthetic contract ·
+20,000 enrollees · 33,078 HCCs submitted · annual payment $239.6M ·
+every number reproducible: <code>python -m auditready --enrollees 20000 --base-rate 1050.0 --unsupported 0.08 --sample 200 --recall 0.8 --precision 0.6 --minutes-per-flag 12.0 --seed 2027</code></span></header>
+
+<div class="grid">
+<div class="big bad"><h2>Extrapolated recoupment — no pre-submission review</h2>
+<div class="num">$12.9M</div>
+<div class="sub2">CMS samples 200 enrollees, finds a 5.4% payment-error
+rate, and projects it across the contract year. This letter arrives every year now.</div></div>
+<div class="big good"><h2>With AI-assisted review before submission</h2>
+<div class="num">$2.8M</div>
+<div class="sub2">2,119 unsupported codes corrected or deleted proactively
+(3,532 flags → human coders, ~706 coder-hours).
+Exposure avoided: <b>$10.2M</b>.</div></div>
+</div>
+
+<div class="card"><h2>Ground truth in this simulation <span class="badge">known only because it's synthetic</span></h2>
+<p style="font-size:13.5px">2,667 of 33,078 submitted HCCs
+(8.1%) lack chart support, worth $10.1M in
+risk-adjusted payment. In real life nobody knows this number — that is exactly the problem.
+The review's job is to find it before the auditor does; the honest move is deleting it either way.</p></div>
+
+<div class="card"><h2>Sensitivity — argue with the assumptions by changing them</h2>
+<table><tr><th>If the truth is…</th><th>Exposure, no review</th><th>With review</th><th>Avoided</th></tr>
+<tr><td>2% of codes unsupported</td><td>$2.4M</td><td>$374,331</td><td>$2.0M</td></tr><tr><td>4% of codes unsupported</td><td>$7.3M</td><td>$2.2M</td><td>$5.1M</td></tr><tr><td>6% of codes unsupported</td><td>$10.6M</td><td>$1.9M</td><td>$8.8M</td></tr><tr><td>8% of codes unsupported</td><td>$12.9M</td><td>$2.8M</td><td>$10.2M</td></tr><tr><td>10% of codes unsupported</td><td>$14.4M</td><td>$3.5M</td><td>$11.0M</td></tr><tr><td>12% of codes unsupported</td><td>$17.4M</td><td>$4.9M</td><td>$12.5M</td></tr></table></div>
+
+<footer>Simplified model for discussion: flat base rate, constant demographic RAF, uniform
+unsupported probability, single-year extrapolation, no appeals, no fees or interest. All data
+synthetic. Not actuarial, legal, or compliance advice. github.com/musharraf3/auditready</footer>
+</div></body></html>
