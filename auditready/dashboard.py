@@ -4,6 +4,7 @@ house style, no frameworks."""
 
 from __future__ import annotations
 
+from html import escape
 from pathlib import Path
 
 from .sim import SimResult, simulate
@@ -57,7 +58,7 @@ def render(r: SimResult, args_str: str) -> str:
 <title>AuditReady — RADV exposure</title><style>{CSS}</style></head><body><div class="wrap">
 <header><h1>AuditReady</h1><span class="tag">RADV exposure simulator · synthetic contract ·
 {r.enrollees:,} enrollees · {r.total_hccs:,} HCCs submitted · annual payment {_m(r.annual_payment)} ·
-every number reproducible: <code>{args_str}</code></span></header>
+every number reproducible: <code>{escape(args_str)}</code></span></header>
 
 <div class="grid">
 <div class="big bad"><h2>Extrapolated recoupment — no pre-submission review</h2>
